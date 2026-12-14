@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { ProjectWorkflow } from './project-workflow';
+import { UbixChat } from './ubix-chat';
 
 const github = 'https://github.com/ubaidhabib0';
 const founderPortfolio = 'https://ubaid-habib.vercel.app/';
@@ -139,6 +140,7 @@ export default function Home() {
           <a href={github}>GitHub ↗</a>
         </div>
       </footer>
+      <UbixChat />
     </>
   );
 }
