@@ -23,7 +23,10 @@ export default function Home() {
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header">
         <div className="wrap header-inner">
-          <a href="#home" className="wordmark" aria-label="UBIX home"><Wordmark /></a>
+          <a href="#home" className="wordmark" aria-label="UBIX home">
+            <Image src="/ubaid-habib-professional.webp" width={36} height={36} alt="" className="brand-portrait" />
+            <span>UBIX</span>
+          </a>
           <nav aria-label="Main navigation">
             <a href="#about">About</a><a href="#projects">Projects</a><a href="#founder">Founder</a>
           </nav>
@@ -100,7 +103,7 @@ export default function Home() {
         <section className="founder-block" id="founder" aria-labelledby="founder-title">
           <div className="wrap founder-layout">
             <div className="founder-photo">
-              <Image src="/ubaid-habib.webp" width={625} height={800} alt="Ubaid Habib, founder of UBIX" sizes="(max-width: 740px) 92vw, 34vw" />
+              <Image src="/ubaid-habib-professional.webp" width={900} height={1125} alt="Ubaid Habib, founder of UBIX" sizes="(max-width: 740px) 92vw, 34vw" />
             </div>
             <div>
               <p className="eyebrow">Founder &amp; CEO</p>
