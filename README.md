@@ -1,5 +1,7 @@
 # UBIX
 
+**Live website:** [Visit UBIX Studio](https://ubix-studio.vercel.app/)
+
 The public website for Unified Business Integration eXpress, founded by Ubaid Habib (Ubaid Ullah). It introduces the brand, DevGuard AI as a final-year project in development, future work, and founder and university details.
 
 ## Development
