@@ -5,14 +5,21 @@ import { useEffect, useRef, useState } from 'react';
 const about = { label: 'About UBIX', href: '#about' };
 const projects = { label: 'Explore projects', href: '#projects' };
 const founder = { label: 'Meet the founder', href: '#founder' };
+const team = { label: 'Meet the leadership team', href: '#leadership' };
+const publishing = { label: 'Explore publishing', href: '/publishing' };
+const studio = { label: 'Explore UBIX Studio', href: '#studio' };
 const contact = { label: 'Contact UBIX', href: '#contact' };
 
 const replies = {
   brand: {
     title: 'About UBIX',
-    text: 'UBIX stands for Unified Business Integration eXpress. It is Ubaid Habib’s software brand for full-stack projects that connect user interfaces, APIs, and data.',
-    links: [about, projects],
+    text: 'UBIX stands for Unified Business Integration eXpress. UBIX Studio connects user interfaces, APIs, and data around practical software products, and UBIX Publishing shares technical knowledge.',
+    links: [about, studio, publishing],
   },
+  team: { title: 'UBIX leadership', text: 'Ubaid Ullah (Ubaid Habib) is the Founder & CEO, Ubaidurrehman is the Co-Founder & CTO, Sher Ali is the Co-Founder & COO, and Samam Ahmad is the Co-Founder & CMO. Their responsibilities and available contacts are shown in the team section.', links: [team, contact] },
+  publishing: { title: 'UBIX Publishing', text: 'Browse educational articles about engineering, digital safety and UBIX products. You can search, filter, read and share articles, or prepare a publication proposal.', links: [publishing, { label: 'Propose an article', href: '/publishing#contribute' }] },
+  studio: { title: 'UBIX Studio', text: 'Explore software and web development, AI and cybersecurity, and content and publishing collaboration. Use the inquiry form to prepare a project proposal.', links: [studio, contact] },
+  shield: { title: 'UBIX Shield AI', text: 'Shield AI is a cybersecurity product developed under UBIX. Explore the public web application and source repository.', links: [{ label: 'Launch Shield AI', href: 'https://ubix-shield-web.onrender.com/' }, { label: 'Shield AI source', href: 'https://github.com/ubaidhabib0/shield-ai' }, projects] },
   devguard: {
     title: 'DevGuard AI',
     text: 'DevGuard AI is Ubaid’s final-year project, currently in development under UBIX. The dashboard is designed for submitting projects, reviewing assessment reports, and returning to earlier results.',
@@ -49,21 +56,25 @@ const replies = {
   },
   contact: {
     title: 'Get in touch',
-    text: 'You can reach Ubaid through email or LinkedIn to discuss a project, collaboration, or question about DevGuard AI.',
-    links: [contact],
+    text: 'Use the contact form to prepare a project, publishing or collaboration inquiry. You may select a leader or contact UBIX directly. Direct contacts and portfolios are shown where available.',
+    links: [contact, team],
   },
 };
 
 const promptGroups = {
-  general: ['What is UBIX?', 'Tell me about DevGuard AI', 'Who founded UBIX?', 'How can I contact UBIX?'],
+  general: ['What is UBIX?', 'Who is on the team?', 'Tell me about Shield AI', 'Explore publishing', 'How can I contact UBIX?'],
   project: ['How is it built?', 'Where is the source code?', 'When will it launch?'],
-  founder: ['Where is the university?', 'How can I contact UBIX?', 'What is UBIX?'],
+  founder: ['Who is on the team?', 'Where is the university?', 'How can I contact UBIX?'],
 };
 
-const greeting = { text: 'Hi! Ask me about UBIX, how DevGuard AI works, or how to reach Ubaid.' };
+const greeting = { text: 'Hi! Ask me about UBIX Studio, our leadership, products, publications, or how to contact us.' };
 
 function answer(question) {
   const query = question.toLowerCase().replace(/[\u2019]/g, "'");
+  if (/\b(ubix shield|shield ai|shield)\b/.test(query)) return ['shield', 'project'];
+  if (/\b(publish\w*|article\w*|publication\w*|editorial|contribute|content)\b/.test(query)) return ['publishing', 'general'];
+  if (/\b(team|leadership|co.founder\w*|cto|coo|cmo|cgo|ubaidurrehman|sher ali|samam ahmad)\b/.test(query)) return ['team', 'founder'];
+  if (/\b(studio|services|hire|development services)\b/.test(query)) return ['studio', 'general'];
   if (/\b(contact|email|linkedin|collaborat\w+|reach|message|talk to)\b|get in touch/.test(query)) return ['contact', 'founder'];
   if (/\b(where|location|campus|address|map|havelian)\b/.test(query) && /\b(university|campus|aust|location|havelian|address)\b/.test(query)) return ['campus', 'founder'];
   if (/\b(when|release|launch|upcoming|future|status|roadmap|available|finished|done)\b/.test(query)) return ['timeline', 'project'];
@@ -94,7 +105,7 @@ export function UbixChat() {
     if (!text) return;
     const [topic, nextGroup] = answer(text);
     const response = topic ? replies[topic] : {
-      text: 'I can help with UBIX, DevGuard AI, the founder, or contact details. Try one of the suggested questions below.',
+      text: 'I can help with UBIX Studio, the leadership team, DevGuard AI, Shield AI, publishing, or contact details. Try one of the suggested questions below.',
       links: [about, contact],
     };
     setMessages(previous => [...previous, { text, visitor: true }, response]);
@@ -138,7 +149,7 @@ export function UbixChat() {
         <header className="chat-heading">
           <div>
             <h2 id="ubix-chat-title">UBIX assistant</h2>
-            <p>Projects, founder, and contact</p>
+            <p>Studio, projects, team, and publishing</p>
           </div>
           <div className="chat-controls">
             <button type="button" aria-label="Reset conversation" onClick={() => {
