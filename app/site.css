@@ -306,3 +306,26 @@ button.button { cursor: pointer; }
 @media (max-width: 760px) { html { scroll-padding-top: 8rem; } .header-inner { grid-template-columns: 1fr auto; gap: 0 .5rem; padding-top: .45rem; } .site-header nav { grid-row: 2; grid-column: 1 / -1; justify-content: start; overflow-x: auto; white-space: nowrap; gap: 1rem; } .header-contact { grid-column: 2; grid-row: 1; } .contact, .contribute-panel { grid-template-columns: 1fr; } .service-grid, .publication-grid { grid-template-columns: 1fr; } .service-card details { margin-bottom: .25rem; } }
 @media (max-width: 460px) { .team-grid, .form-row, .library-controls { grid-template-columns: 1fr; } .team-portrait { max-height: none; } .team-copy h3 { font-size: 1.65rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; } }
+
+/* Professional studio presentation: retain UBIX green and improve hierarchy. */
+:root { --ink: #14231d; --muted: #425a4e; --paper: #f6f8f5; --surface: #ffffff; --line: #d5dfd7; --accent: #126644; --deep: #12251e; }
+.site-header { background: #f6f8f5f5; backdrop-filter: blur(14px); }
+.hero { gap: clamp(1.75rem, 5vw, 4.5rem); }
+.hero h1 { font-size: clamp(2.75rem, 5.8vw, 5.6rem); letter-spacing: -.06em; line-height: 1.02; max-width: 13ch; text-wrap: balance; }
+.hero-summary { line-height: 1.7; }
+.section-heading h2, .publishing-hero h1 { text-wrap: balance; }
+.service-card, .publication-preview-card, .team-card, .article-card, .inquiry-form { box-shadow: 0 6px 22px #172b2110; }
+.service-card, .publication-preview-card { border-top: 3px solid #b7d7c3; }
+.service-card h3, .publication-preview-card h3, .team-copy h3 { text-wrap: balance; }
+.team-portrait { aspect-ratio: 1; }
+.team-portrait img { object-position: center 34%; }
+.team-copy { padding: clamp(1rem, 1.5vw, 1.35rem); }
+.team-links a { min-height: 44px; }
+.article-body p { line-height: 1.8; }
+:focus-visible { outline-offset: 3px; }
+@media (max-width: 760px) {
+  .hero h1 { max-width: 15ch; }
+  .site-header nav { scrollbar-width: thin; }
+  .team-portrait { aspect-ratio: 1; }
+}
+@media (max-width: 460px) { .hero h1 { font-size: clamp(2.4rem, 11vw, 3.25rem); } }

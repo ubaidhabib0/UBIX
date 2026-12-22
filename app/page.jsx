@@ -41,11 +41,11 @@ export default function Home() {
         <section className="hero wrap" id="home" aria-labelledby="hero-title">
           <div className="hero-copy">
             <p className="eyebrow">Unified Business Integration eXpress</p>
-            <h1 id="hero-title">Software that connects <em>the pieces.</em></h1>
-            <p className="hero-summary">UBIX Studio brings people, technology and ideas together. We build full-stack software, AI and cybersecurity products, and publish practical knowledge that helps people grow.</p>
+            <h1 id="hero-title">Engineering software for <em>real-world impact.</em></h1>
+            <p className="hero-summary">UBIX Studio develops full-stack software, AI and cybersecurity products with a focus on secure architecture, usable interfaces and maintainable delivery. We also publish practical engineering knowledge.</p>
             <div className="actions">
-              <a className="button primary" href="#projects">Explore our projects <span aria-hidden="true">↘</span></a>
-              <a className="button quiet" href="#about">What is UBIX?</a>
+              <a className="button primary" href="#projects">Explore our work <span aria-hidden="true">↘</span></a>
+              <a className="button quiet" href="#contact">Discuss a project</a>
             </div>
           </div>
           <ProjectWorkflow />
@@ -69,7 +69,7 @@ export default function Home() {
         </section>
 
         <section className="wrap services-section" id="studio" aria-labelledby="studio-title">
-          <div className="section-heading"><p className="eyebrow">UBIX Studio</p><h2 id="studio-title">Build with purpose.</h2><p className="section-intro">From product development to publishing, explore how we can work together.</p></div>
+          <div className="section-heading"><p className="eyebrow">UBIX Studio</p><h2 id="studio-title">Build with purpose.</h2><p className="section-intro">From requirements and architecture to implementation, validation and publishing, explore how we can work together.</p></div>
           <div className="service-grid">{services.map(service => <article className="service-card" key={service.id}><h3>{service.title}</h3><p>{service.summary}</p><details><summary>Explore this service</summary><p>{service.detail}</p></details><a className="button quiet" href={service.id === 'publishing' ? '/publishing#contribute' : '#contact'}>{service.id === 'publishing' ? 'Propose a publication' : 'Discuss a project'}</a></article>)}</div>
         </section>
 
