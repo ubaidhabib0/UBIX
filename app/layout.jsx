@@ -1,8 +1,8 @@
 import './site.css';
 
 export const metadata = {
-  title: 'UBIX — Unified Business Integration eXpress',
-  description: 'UBIX is a software brand founded by Ubaid Habib. Explore DevGuard AI, a final-year code assessment project in development, and learn about future UBIX projects.',
+  title: 'UBIX Studio & Publishing — Unified Business Integration eXpress',
+  description: 'Explore UBIX Studio, our software and cybersecurity projects, leadership team, and educational publications.',
 };
 
 export const viewport = { themeColor: '#101c17' };
