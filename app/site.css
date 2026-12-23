@@ -388,7 +388,24 @@ button.button { cursor: pointer; }
 .header-contact:hover {background:white;color:var(--deep)}
 .hero,.publishing-hero {background:#041918;box-shadow:0 0 0 100vmax #041918}
 .hero {grid-template-columns:1.17fr 1fr;gap:0;padding-block:clamp(2rem,4vw,4rem);min-height:auto}
-.hero:before {background:radial-gradient(ellipse 27% 50% at 73% 50%,#0d625a77,transparent 100%)}
+.hero::before {
+  --focus: 76% 50%;
+  --cell: clamp(32px, 3.5vw, 54px);
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse closest-side at var(--focus), #16b68855, transparent),
+    radial-gradient(circle at 1px 1px, #78ffe966 1px, transparent 1.5px) center / var(--cell) var(--cell),
+    linear-gradient(90deg, #73ecd31c 1px, transparent 1px) center / var(--cell) var(--cell),
+    linear-gradient(#73ecd31c 1px, transparent 1px) center / var(--cell) var(--cell),
+    radial-gradient(ellipse at var(--focus), #096c66, #073638 45%, transparent 76%);
+  mask-image: radial-gradient(ellipse 46% 76% at var(--focus), black 18%, transparent 100%);
+}
+@media (max-width: 760px) {
+  .hero::before {
+    --focus: 50% 76%;
+    mask-image: radial-gradient(ellipse 78% 40% at var(--focus), black 12%, transparent 100%);
+  }
+}
 .sculpture {display:block;width:100%;height:auto;filter:drop-shadow(0 0 22px #1cfcb629)}
 .hero h1 {font-size:clamp(3rem,6.25vw,5.4rem);max-width:none;font-weight:640;letter-spacing:-.067em}
 .hero h1 em {display:block;font-weight:500}
