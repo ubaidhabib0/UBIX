@@ -121,8 +121,9 @@ export default function Home() {
           <div className="wrap leadership-inner">
             <div className="section-heading"><p className="eyebrow">Our people</p><h2 id="leadership-title">The UBIX team</h2></div>
             <div className="team-grid">{leadership.map(member => <article className="team-card" key={member.id} id={member.id}>
-              <div className="team-portrait">{member.photo ? <Image src={member.photo} alt={`${member.name}, ${member.shortRole}`} width={900} height={900} sizes="160px" /> : <span className="initials" aria-hidden="true">{member.name.split(' ').map(word => word[0]).join('')}</span>}</div>
-              <div className="team-copy"><span className="role-tag">{member.shortRole}</span><h3>{member.name}</h3>{member.alias && <p className="member-alias">{member.alias}</p>}<p className="member-title">{member.title}</p><p>{member.responsibilities}</p><div className="team-links"><a href={`mailto:${member.email || contactEmail}?subject=${encodeURIComponent(`UBIX inquiry — ${member.name} (${member.shortRole})`)}`}>{member.email ? 'Contact' : 'Contact via UBIX'}</a>{member.portfolio ? <a href={member.portfolio}>Portfolio</a> : null}{member.linkedin && <a href={member.linkedin}>LinkedIn</a>}</div></div>
+              <div className="team-portrait">{member.photo ? <Image unoptimized loading="eager" src={member.photo} alt={`${member.name}, ${member.shortRole}`} width={900} height={900} sizes="160px" /> : <span className="initials" aria-hidden="true">{member.name.split(' ').map(word => word[0]).join('')}</span>}</div>
+              <div className="team-copy"><span className="role-tag">{member.shortRole}</span><h3>{member.name}</h3>{member.alias && <p className="member-alias">{member.alias}</p>}<p className="member-title">{member.title}</p><p>{member.responsibilities}</p><div className="team-links"><a href={`mailto:${member.email || contactEmail}?subject=${encodeURIComponent(`UBIX inquiry — ${member.name} (${member.shortRole})`)}`}>{member.email ? 'Contact' : 'Contact via UBIX'}</a>{member.portfolio ? <a href={member.portfolio}>Portfolio</a> : null}{member.linkedin && <a href={member.linkedin}>LinkedIn</a>}
+                {member.github && <a href={member.github}>GitHub</a>}</div></div>
             </article>)}</div>
           </div>
         </section>
@@ -139,6 +140,11 @@ export default function Home() {
               <h2 id="founder-title">Ubaid Ullah</h2>
               <p className="founder-alias">Also known as Ubaid Habib</p>
               <p>Ubaid is the founder and CEO of UBIX and studies Software Engineering at Abbottabad University of Science and Technology. His work connects responsive interfaces with backend services and databases, including DevGuard AI, his current final-year project.</p>
+              <div className="inline-links founder-links">
+                <a href={founderPortfolio}>Portfolio ↗</a>
+                <a href={linkedin}>LinkedIn ↗</a>
+                <a href={github}>GitHub ↗</a>
+              </div>
               <div className="campus">
                 <strong>Abbottabad University of Science and Technology</strong>
                 <address>Captain Akaash Rabbani Shaheed Road, Havelian, Abbottabad District, Khyber Pakhtunkhwa, Pakistan</address>

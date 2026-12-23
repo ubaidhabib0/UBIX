@@ -416,3 +416,28 @@ h2 {font-weight:650;font-size:clamp(2.25rem,4.25vw,3.6rem)}
 @media(max-width:900px){.flagship{grid-template-columns:1fr}.hero h1{font-size:5.85vw}.hero .button{padding:.65rem .9rem}}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-block:2.75rem 1rem}.hero h1{font-size:clamp(2.45rem,11.3vw,4.5rem)}.hero .eyebrow{margin-bottom:1.1rem}.hero-summary{margin-block:1rem 1.25rem}.sculpture{margin-top:1.5rem;width:min(89%,22rem);justify-self:center}.hero .actions{gap:.5rem}.hero .button{font-size:.81rem}.flagship .stack {padding:1rem}}
 @media(max-width:370px){.hero .button{padding:.55rem .6rem;font-size:.76rem}}
+
+/* Keep profile actions aligned and clear of the floating assistant. */
+.team-links:has(a:nth-child(4)) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.team-links a {justify-content:center}
+.founder-links {margin-top:1rem}
+.founder-links a,.footer-inner>a,.publication-preview-card>a {display:inline-flex;min-height:44px;align-items:center}
+footer {padding-bottom:calc(4.5rem + env(safe-area-inset-bottom))}
+html {scroll-padding-bottom:5rem}
+.inquiry-form {container-type:inline-size}
+@container (max-width:34rem) { .form-row {grid-template-columns:minmax(0,1fr)} }
+@media(max-width:900px){
+  .service-grid,.publication-grid {grid-template-columns:1fr}
+  .contact,.contribute-panel {grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .library-controls {grid-template-columns:1fr}
+  .footer-inner>span {flex-basis:100%}
+  .footer-inner>a:last-child {margin-left:0}
+  .team-copy {padding:1.25rem}
+  .team-links a {flex:1}
+  .team-links a:only-child {flex:auto}
+  .article-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .article-actions button {padding:.6rem .25rem;justify-content:center;font-size:.8rem}
+  .article-actions button:last-child:nth-child(odd) {grid-column:1/-1}
+}
