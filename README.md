@@ -20,13 +20,16 @@ The website links to the separate DevGuard AI repositories. The application and 
 ## Studio & Publishing
 
 - `/` contains the Studio, service information, current projects, leadership and an inquiry form.
-- `/publishing` is the article library. Readers can search and filter articles, expand articles, and copy permanent article links (`/publishing#article-slug`). To publish a new article, add an item in `app/content.js` and redeploy.
+- `/publishing` is the article library. Readers can search and filter articles, expand articles, and copy permanent article links (`/publishing#article-slug`). Publish from /admin after configuration.
 - Contact and publication proposal forms validate the fields and prepare an email draft addressed to UBIX or the selected member's confirmed email. They do not automatically send email, collect submissions in a database, or claim to do so. Configure an authenticated email or database service separately if direct submission is needed.
 
-## Update leadership profiles
+## Content studio
 
-Edit the leadership array in [app/content.js](app/content.js). Keep IDs stable for inbound links. Update title, shortRole and responsibilities, then add confirmed email, portfolio and linkedin fields. Put approved photos in public/ and set photo to a path such as /usama-mehmood.webp. Empty photos display initials. Empty emails route through UBIX. Update the team answer in app/ubix-chat.jsx when roles change.
+The /admin route displays a temporary preview until storage is connected. Production writes are disabled in this mode.
 
-Readers can save articles in this browser and print an open article or save it as a PDF using the print dialog.
+1. In a dedicated Supabase project, run database/ubix.sql once. Confirm that the owner email in ubix_editor matches your verified account. Keep email verification enabled. Invite the owner or provision the verified owner's password account privately in Supabase Auth, then disable public signups.
+2. In the Vercel production project, set UBIX_SUPABASE_URL to the project URL and UBIX_SUPABASE_PUBLISHABLE_KEY to the publishable key. Never use a service-role or secret key. Redeploy once.
+3. Sign in at /admin and test an edit. Publishing updates the database and appears on the next public page load. Changes are public, including member contact fields. Use HTTPS links for hosted portraits. All site visitors can read the catalog.
+4. The first publish seeds the catalog from the bundled site data. The bundled content is also the fallback if storage becomes unavailable. The editor refuses to save if it cannot read the current revision. Keep backups of the catalog.
 
-Make these updates through a reviewed GitHub commit (only authorized repository contributors can publish changes). The site deliberately does not expose unauthenticated public profile editing or a fake publishing account system.
+The editor holds its access token only in memory. Sign in again after a refresh or session expiry. Server-side access checks and database row policies restrict writes to the verified owner. No credentials belong in this repository.

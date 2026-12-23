@@ -1,0 +1,35 @@
+[
+  {
+    "id": "repomind",
+    "title": "RepoMind AI",
+    "status": "Completed",
+    "category": "Developer tools",
+    "summary": "Explore a public GitHub repository and ask questions about its code. Follow each citation to the exact revision that informed the answer.",
+    "live": "https://ubix-repomind-ai.vercel.app/",
+    "github": "https://github.com/ubaidhabib0/ubix-repomind-ai",
+    "docs": "https://ubix-repomind-ai.onrender.com/docs",
+    "stack": ""
+  },
+  {
+    "id": "devguard",
+    "title": "DevGuard AI",
+    "status": "In development",
+    "category": "Final-year project",
+    "summary": "Submit a project and return to the dashboard to review its findings. A background worker processes queued assessments so the browser can leave the submission page.",
+    "live": "https://devguard-ai-frontend-seven.vercel.app/",
+    "github": "https://github.com/ubaidhabib0/devguard-ai-frontend",
+    "docs": "",
+    "stack": ""
+  },
+  {
+    "id": "shield",
+    "title": "UBIX Shield AI",
+    "status": "Development release",
+    "category": "Cybersecurity",
+    "summary": "Screen links and messages locally before opening them. Shield AI explains risk signals and lets you decide whether to keep a history.",
+    "live": "https://ubix-shield-web.onrender.com/",
+    "github": "https://github.com/ubaidhabib0/shield-ai",
+    "docs": "https://ubix-shield-api-h2b6.onrender.com/docs",
+    "stack": ""
+  }
+]

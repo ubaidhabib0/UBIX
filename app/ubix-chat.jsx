@@ -88,7 +88,13 @@ function answer(question) {
   return [null, 'general'];
 }
 
-export function UbixChat() {
+export function UbixChat({leadership,projects}) {
+  const owner=leadership.find(m=>m.id==='ubaid-ullah');
+  const current = {...replies,
+    founder:{...replies.founder,title:owner.name,text:owner.bio||owner.responsibilities},
+    team:{...replies.team,text:leadership.map(m=>m.name+' — '+m.title).join('. ')},
+    timeline:{...replies.timeline,text:projects.map(p=>p.title+' — '+p.status).join('. ')}
+  };
   const [messages, setMessages] = useState([greeting]);
   const [draft, setDraft] = useState('');
   const [group, setGroup] = useState('general');
@@ -106,7 +112,7 @@ export function UbixChat() {
     const text = value.trim();
     if (!text) return;
     const [topic, nextGroup] = answer(text);
-    const response = topic ? replies[topic] : {
+    const response = topic ? current[topic] : {
       text: 'I can help with UBIX Studio, the leadership team, DevGuard AI, Shield AI, publishing, or contact details. Try one of the suggested questions below.',
       links: [about, contact],
     };

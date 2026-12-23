@@ -8,15 +8,15 @@ const phases = [
   ['Review', 'Review findings', 'Read the report and return to past assessments from the dashboard.'],
 ];
 
-export function ProjectWorkflow() {
+export function ProjectWorkflow({title,status}) {
   const [active, setActive] = useState(0);
   const detailId = useId();
 
   return (
     <div className="workflow">
       <div className="workflow-heading">
-        <strong>DevGuard AI</strong>
-        <span className="status">In development</span>
+        <strong>{title}</strong>
+        <span className="status">{status}</span>
       </div>
       <div className="workflow-grid">
         <div className="workflow-art" aria-hidden="true">

@@ -1,13 +1,12 @@
+import {catalog,ready} from './catalog';
 import { Sculpture } from './sculpture';
 import Image from 'next/image';
 import { ProjectWorkflow } from './project-workflow';
 import { UbixChat } from './ubix-chat';
-import { leadership, services, publications, contactEmail } from './content';
+import { services, contactEmail } from './content';
 import { InquiryForm } from './site-interactions';
 
 const github = 'https://github.com/ubaidhabib0';
-const founderPortfolio = 'https://ubaid-habib.vercel.app/';
-const linkedin = 'https://www.linkedin.com/in/ubaidhabib0';
 const university = 'https://aust.edu.pk/';
 const maps = 'https://www.google.com/maps/search/?api=1&query=Abbottabad+University+of+Science+and+Technology%2C+Havelian%2C+Pakistan';
 
@@ -21,7 +20,10 @@ function Wordmark() {
   return <><span className="brand-mark" aria-hidden="true" /><span>UBIX</span></>;
 }
 
-export default function Home() {
+export const dynamic='force-dynamic';
+export default async function Home() {
+  const {team:leadership,articles:publications,projects}=await catalog();
+  const founder=leadership.find(member=>member.id==='ubaid-ullah');
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
@@ -56,18 +58,20 @@ export default function Home() {
             <p className="eyebrow">Product portfolio</p>
             <h2 id="projects-title">Selected work</h2>
           </div>
-          <article className="flagship repo" id="repomind">
+          {projects.map(project => <article className="flagship" key={project.id} id={project.id}>
             <div>
-              <div className="project-labels"><span className="status">Completed</span>Developer tools</div>
-              <h3>RepoMind AI</h3>
-              <p>Explore a public GitHub repository and ask questions about its code. Follow each citation to the exact revision that informed the answer.</p>
+              <div className="project-labels"><span className="status">{project.status}</span>{project.category}</div>
+              <h3>{project.title}</h3>
+              <p>{project.summary}</p>
               <div className="source-links">
-                <a href="https://ubix-repomind-ai.vercel.app/">Try RepoMind ↗</a>
-                <a href={github + '/ubix-repomind-ai'}>Source code ↗</a>
-                <a href="https://ubix-repomind-ai.onrender.com/docs">API docs ↗</a>
+                {project.live && <a href={project.live}>Open app ↗</a>}
+                {project.github && <a href={project.github}>{project.id==='devguard'?'Frontend':'Source code'} ↗</a>}
+                {project.id==='devguard' && repositories.slice(1).map(([label,name])=><a key={name} href={github+'/'+name}>{label} ↗</a>)}
+                {project.docs && <a href={project.docs}>API docs ↗</a>}
               </div>
             </div>
-            <div className="stack">
+            {project.stack ? <div className="stack"><h4>Technical overview</h4><p style={{whiteSpace:'pre-line'}}>{project.stack}</p></div>
+              : project.id==='repomind' ? <div className="stack">
               <h4>How answers stay traceable</h4>
               <dl>
                 <div><dt>Repository snapshot</dt><dd>Cache summaries in PostgreSQL and pin file links to a commit.</dd></div>
@@ -75,24 +79,10 @@ export default function Home() {
                 <div><dt>Fallback</dt><dd>Show the matching source directly if generation is unavailable.</dd></div>
               </dl>
             </div>
-          </article>
-          <article className="flagship" id="devguard">
-            <div>
-              <div className="project-labels"><span className="status">In development</span><span>Final-year project</span></div>
-              <h3>DevGuard AI</h3>
-              <p>Submit a project and return to the dashboard to review its findings. A background worker processes queued assessments so the browser can leave the submission page.</p>
-              <div className="source-links" aria-label="DevGuard AI repositories">
-                <a href="https://devguard-ai-frontend-seven.vercel.app/">Try DevGuard ↗</a>
-                {repositories.map(([label, name]) => (
-                  <a key={name} href={github + '/' + name}>{label} <span aria-hidden="true">↗</span></a>
-                ))}
-              </div>
-            </div>
-            <ProjectWorkflow />
-          </article>
-
-          <article className="flagship second-project"><div><div className="project-labels"><span className="status">Development release</span><span>Cybersecurity</span></div><h3>UBIX Shield AI</h3><p>Screen links and messages locally before opening them. Shield AI explains risk signals and lets you decide whether to keep a history.</p><div className="source-links"><a href="https://ubix-shield-web.onrender.com/">Launch Shield AI</a><a href={github + '/shield-ai'}>Source code ↗</a><a href="https://ubix-shield-api-h2b6.onrender.com/docs">API docs ↗</a></div></div><div className="stack"><h4>Privacy by design</h4><dl><div><dt>Offline screening</dt><dd>The scanner checks text without opening the destination.</dd></div><div><dt>Optional history</dt><dd>Store up to 50 URL reports locally with only the origin and risk metadata.</dd></div><div><dt>Limits</dt><dd>A clean result cannot guarantee a link is safe.</dd></div></dl></div></article>
-
+              : project.id==='devguard' ? <ProjectWorkflow title={project.title} status={project.status} />
+              : project.id==='shield' ? <div className="stack"><h4>Privacy by design</h4><dl><div><dt>Offline screening</dt><dd>The scanner checks text without opening the destination.</dd></div><div><dt>Optional history</dt><dd>Store up to 50 URL reports locally with only the origin and risk metadata.</dd></div><div><dt>Limits</dt><dd>A clean result cannot guarantee a link is safe.</dd></div></dl></div>
+              : <div className="stack"><h4>Project inquiries</h4><a href="#contact">Discuss this project ↗</a></div>}
+          </article>)}
         </section>
 
         <section className="about-block" id="about" aria-labelledby="about-title">
@@ -133,17 +123,17 @@ export default function Home() {
         <section className="founder-block" id="founder" aria-labelledby="founder-title">
           <div className="wrap founder-layout">
             <div className="founder-photo">
-              <Image src="/ubaid-habib-professional.webp" width={900} height={1125} alt="Ubaid Habib, founder of UBIX" sizes="(max-width: 740px) 92vw, 34vw" />
+              {founder.photo && <Image unoptimized src={founder.photo} width={900} height={1125} alt={founder.name} sizes="(max-width: 740px) 92vw, 34vw" />}
             </div>
             <div>
-              <p className="eyebrow">Founder &amp; CEO</p>
-              <h2 id="founder-title">Ubaid Ullah</h2>
-              <p className="founder-alias">Also known as Ubaid Habib</p>
-              <p>Ubaid is the founder and CEO of UBIX and studies Software Engineering at Abbottabad University of Science and Technology. His work connects responsive interfaces with backend services and databases, including DevGuard AI, his current final-year project.</p>
+              <p className="eyebrow">{founder.title}</p>
+              <h2 id="founder-title">{founder.name}</h2>
+              <p className="founder-alias">{founder.alias}</p>
+              <p>{founder.bio || founder.responsibilities}</p>
               <div className="inline-links founder-links">
-                <a href={founderPortfolio}>Portfolio ↗</a>
-                <a href={linkedin}>LinkedIn ↗</a>
-                <a href={github}>GitHub ↗</a>
+                {founder.portfolio && <a href={founder.portfolio}>Portfolio ↗</a>}
+                {founder.linkedin && <a href={founder.linkedin}>LinkedIn ↗</a>}
+                {founder.github && <a href={founder.github}>GitHub ↗</a>}
               </div>
               <div className="campus">
                 <strong>Abbottabad University of Science and Technology</strong>
@@ -160,7 +150,7 @@ export default function Home() {
             <h2 id="contact-title">Let’s talk.</h2>
             <p>Tell us about your project, publication, or collaboration. Choose a member of our team and prepare an inquiry.</p>
           </div>
-          <div className="contact-side"><InquiryForm /><div className="actions contact-direct"><a className="button quiet" href={`mailto:${contactEmail}?subject=UBIX%20inquiry`}>Email UBIX directly</a><a className="button quiet" href={linkedin}>Founder on LinkedIn</a></div></div>
+          <div className="contact-side"><InquiryForm leadership={leadership} /><div className="actions contact-direct"><a className="button quiet" href={`mailto:${contactEmail}?subject=UBIX%20inquiry`}>Email UBIX directly</a>{founder.linkedin && <a className="button quiet" href={founder.linkedin}>Founder on LinkedIn</a>}</div></div>
         </section>
       </main>
 
@@ -168,10 +158,10 @@ export default function Home() {
         <div className="wrap footer-inner">
           <a href="#home" className="wordmark" aria-label="UBIX home"><Wordmark /></a>
           <span>Unified Business Integration eXpress</span>
-          <a href="/publishing">Publishing</a><a href="#leadership">Team</a><a href={github}>GitHub</a>
+          <a href="/publishing">Publishing</a><a href="#leadership">Team</a>{ready && <a href="/admin">Admin</a>}<a href={github}>GitHub</a>
         </div>
       </footer>
-      <UbixChat />
+      <UbixChat leadership={leadership} projects={projects} />
     </>
   );
 }

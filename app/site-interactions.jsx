@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { contactEmail, leadership, publications, services } from './content';
+import { contactEmail, services } from './content';
 
 const inquiryTypes = [
   ['general', 'General inquiry'],
@@ -11,7 +11,7 @@ const inquiryTypes = [
   ['partnership', 'Partnership or collaboration'],
 ];
 
-export function InquiryForm({ initialType = 'general' }) {
+export function InquiryForm({ leadership, initialType = 'general' }) {
   const [type, setType] = useState(initialType);
   const [person, setPerson] = useState('general');
   const [name, setName] = useState('');
@@ -52,7 +52,7 @@ export function InquiryForm({ initialType = 'general' }) {
   </form>;
 }
 
-export function PublishingLibrary() {
+export function PublishingLibrary({publications}) {
   const [query,setQuery] = useState('');
   const [category,setCategory] = useState('All');
   const [open,setOpen] = useState(null);
@@ -115,7 +115,7 @@ export function PublishingLibrary() {
         <button type="button" className="button quiet" aria-pressed={saved.includes(item.slug)} onClick={() => {if(onlySaved) resetArticle();bookmark(item.slug);}}>{saved.includes(item.slug) ? 'Saved ✓' : 'Save article'}</button>
         {open === item.slug && <button type="button" className="button quiet" onClick={() => window.print()}>Print / PDF</button>}
       </div>
-      {open === item.slug && <div className="article-body" id={`article-${item.slug}`}>{item.content.map(([heading,body]) => <section key={heading}><h3>{heading}</h3><p>{body}</p></section>)}</div>}
+      {open === item.slug && <div className="article-body" id={`article-${item.slug}`}>{item.content.map(([heading,body],index) => <section key={index}>{heading && <h3>{heading}</h3>}<p style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{body}</p></section>)}</div>}
     </article>)}
     {!results.length && <div className="article-card"><h2>No matching articles</h2><p>{onlySaved && !saved.length ? 'Choose Save article to build a reading list on this device.' : 'Try a different search or category.'}</p><button className="button quiet" type="button" onClick={() => { setQuery('');setCategory('All');setOnlySaved(false);resetArticle(); }}>Clear filters</button></div>}
     </div>

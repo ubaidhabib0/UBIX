@@ -1,0 +1,49 @@
+.cms{min-height:100vh;color:#0b2926;background:#f3f6f4;overflow-wrap:anywhere}
+.cms header{background:#041918;color:#fff}
+.cms header>div,.cms .tools,.cms .record,.cms aside button{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.cms header>div{min-height:76px;font-size:.92rem}
+.cms .wordmark{margin-right:auto}
+.cms button,.cms input,.cms textarea{font:inherit;color:inherit;padding:.75rem 1rem;border:1px solid #ccdad4;background:white;border-radius:.75rem;min-height:44px}
+.cms button{cursor:pointer;font-size:.9rem;font-weight:650}
+.cms button:hover{border-color:#008a64}
+.cms button:disabled{opacity:.5;cursor:default}
+.cms header button{background:transparent;border-color:#51766c}
+.cms .accent,.cms nav [aria-pressed=true]{background:#073c32;color:#aff7d9;border-color:transparent}
+.cms .accent:hover{background:#006653}
+.cms .desk{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:clamp(2rem,6vw,6rem);padding-block:4rem}
+.cms .login,.cms .records,.cms fieldset,.cms .proof{min-width:0;margin:0;border:1px solid #d9e4dd;background:white;border-radius:1.25rem;padding:clamp(1rem,3vw,2rem)}
+.cms .login{margin:10vh auto;width:min(26rem,92%)}
+.cms h1{font-weight:650;font-size:clamp(2rem,4vw,3.25rem)}
+.cms .login h1{font-size:2.1rem}
+.cms nav,.cms label,.cms form,.cms .part{display:grid;gap:.6rem}
+.cms form,.cms .part{gap:1rem;margin-top:1.5rem}
+.cms label{font-size:.86rem;font-weight:650;min-width:0}
+.cms input,.cms textarea{min-width:0;width:100%;font-size:1rem;font-weight:400;resize:vertical}
+.cms .tools{margin:1rem 0 1.65rem;flex-wrap:wrap}
+.cms .records{margin-top:1rem;padding:.4rem 1.25rem}
+.cms .record{width:100%;text-align:left;border:0;padding:1.3rem .35rem;border-radius:0;font-size:1.04rem}
+.cms .record+.record{border-top:1px solid #dde7e1}
+.cms .record:hover{background:#f1faf6}
+.cms .record small{display:block;margin-top:.3rem;color:#536860;font-weight:450}
+.cms .record strong{margin-left:auto;color:#006653;font-size:.85rem;white-space:nowrap}
+.cms .record img,.cms .record b{flex:none;width:48px;height:48px;background:#e2f4eb;object-fit:cover;border-radius:50%;display:grid;place-items:center}
+.cms .inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.cms .wide{grid-column:1/-1}
+.cms .part{border-top:1px solid #dae4dc;padding-block:1rem}
+.cms .part button{justify-self:end}
+.cms .setup,.cms [role=status],.cms [role=alert]:not(:empty){background:#def2e8;padding:1rem;border-radius:.8rem;margin-bottom:1rem;font-size:.92rem}
+.cms [role=alert]:not(:empty){background:#ffe8d9;color:#742910}
+.cms .proof p{white-space:pre-wrap;line-height:1.75;margin-block:1rem}
+.cms .proof h3{font-size:1.5rem}
+.cms fieldset .tools{margin-bottom:0}
+@media(max-width:820px){
+.cms .desk{grid-template-columns:100%;gap:1.2rem;padding-block:1.5rem}
+.cms nav{grid-template-columns:repeat(3,1fr);gap:.3rem}
+.cms aside button{justify-content:center;padding:.4rem;gap:.4rem}
+.cms .inputs{grid-template-columns:100%}
+.cms .records{padding:0 .65rem}
+.cms .record{font-size:.95rem;gap:.6rem}
+.cms header>div{gap:.5rem;font-size:.8rem}
+.cms .wordmark{font-size:1.15rem;gap:.35rem}
+.cms header button{padding:.5rem}
+}
