@@ -379,3 +379,40 @@ button.button { cursor: pointer; }
  .article-list,.article-card,.article-body { display:block;border:0!important;box-shadow:none;padding:0;max-width:none }
  .article-body h3 { break-after:avoid }
 }
+
+/* Studio identity and product walkthroughs */
+:root {--paper:#f8f9f6;--ink:#0b2624;--mint:#82f7cb;--deep:#062622}
+.site-header {background:#041918fa;border-color:#ffffff17}
+.wordmark {font-size:1.55rem;letter-spacing:-.045em}
+.header-contact {font-size:.85rem;background:var(--mint);color:var(--deep);min-height:38px}
+.header-contact:hover {background:white;color:var(--deep)}
+.hero,.publishing-hero {background:#041918;box-shadow:0 0 0 100vmax #041918}
+.hero {grid-template-columns:1.17fr 1fr;gap:0;padding-block:clamp(2rem,4vw,4rem);min-height:auto}
+.hero:before {background:radial-gradient(ellipse 27% 50% at 73% 50%,#0d625a77,transparent 100%)}
+.sculpture {display:block;width:100%;height:auto;filter:drop-shadow(0 0 22px #1cfcb629)}
+.hero h1 {font-size:clamp(3rem,6.25vw,5.4rem);max-width:none;font-weight:640;letter-spacing:-.067em}
+.hero h1 em {display:block;font-weight:500}
+.hero-summary {max-width:46ch;font-size:clamp(1rem,1.36vw,1.14rem);line-height:1.6}
+.eyebrow {letter-spacing:.14em}
+.hero .eyebrow {display:flex;align-items:center;gap:.8rem;margin-bottom:1.65rem}
+.hero .eyebrow:before {content:"";width:2rem;height:1px;background:currentColor}
+.button {border-radius:2rem;padding:.8rem 1.25rem;font-weight:650;transition:background .2s,color .2s}
+h2 {font-weight:650;font-size:clamp(2.25rem,4.25vw,3.6rem)}
+.projects {padding-block:clamp(3rem,5vw,4.5rem)}
+.flagship {align-items:center;margin-top:1.3rem;grid-template-columns:1.1fr 1fr;gap:clamp(1rem,4vw,3rem);padding:clamp(1.2rem,3.5vw,2.8rem);box-shadow:0 10px 32px #052f2210}
+.flagship h3 {font-size:clamp(2rem,3.2vw,3rem);font-weight:650}
+.flagship .workflow-detail p {color:#d4e9e2}
+.flagship .stack {padding:1.6rem;background:#ebf2ef}
+.stack dl>div {padding:.65rem 0}
+.stack h4 {color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+.stack dd {font-size:.92rem}
+.source-links a {padding:.5rem .85rem;border-radius:2rem}
+.source-links a:first-child {background:var(--deep);color:white}
+.source-links a:first-child:hover {background:var(--accent)}
+.team-card {border-radius:1rem}
+.team-portrait {height:7rem;background:repeating-radial-gradient(ellipse at 110% 200%,transparent 0 7px,#ffffff29 8px,transparent 9px 14px),linear-gradient(110deg,#052724,var(--tone))}
+.team-portrait img,.initials {width:6.6rem;height:6.6rem;font:550 2rem/1 system-ui;letter-spacing:-.05em;border-width:4px}
+.services-section {padding-bottom:clamp(3rem,7vw,5rem)}
+@media(max-width:900px){.flagship{grid-template-columns:1fr}.hero h1{font-size:5.85vw}.hero .button{padding:.65rem .9rem}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-block:2.75rem 1rem}.hero h1{font-size:clamp(2.45rem,11.3vw,4.5rem)}.hero .eyebrow{margin-bottom:1.1rem}.hero-summary{margin-block:1rem 1.25rem}.sculpture{margin-top:1.5rem;width:min(89%,22rem);justify-self:center}.hero .actions{gap:.5rem}.hero .button{font-size:.81rem}.flagship .stack {padding:1rem}}
+@media(max-width:370px){.hero .button{padding:.55rem .6rem;font-size:.76rem}}

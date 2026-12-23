@@ -19,6 +19,7 @@ const replies = {
   team: { title: 'UBIX team', text: 'Ubaid Ullah (Ubaid Habib) is the Founder & CEO, Ubaidurrehman is the Co-Founder & CTO, Sher Ali is the Co-Founder & COO, and Samam Ahmad is the Co-Founder & CMO. Usama Mehmood leads product design and Shah Fahad leads technical publishing. Their responsibilities and available contacts are shown in the team section.', links: [team, contact] },
   publishing: { title: 'UBIX Publishing', text: 'Browse educational articles about engineering, digital safety and UBIX products. You can search, filter, read and share articles, or prepare a publication proposal.', links: [publishing, { label: 'Propose an article', href: '/publishing#contribute' }] },
   studio: { title: 'UBIX Studio', text: 'Explore software and web development, AI and cybersecurity, and content and publishing collaboration. Use the inquiry form to prepare a project proposal.', links: [studio, contact] },
+  repo: { title: 'RepoMind AI', text: 'Explore a public GitHub repository and ask questions with links to the relevant source files at a specific commit.', links: [{ label: 'Open RepoMind', href: 'https://ubix-repomind-ai.vercel.app/' }, { label: 'View source', href: 'https://github.com/ubaidhabib0/ubix-repomind-ai' }] },
   shield: { title: 'UBIX Shield AI', text: 'Shield AI is a cybersecurity product developed under UBIX. Explore the public web application and source repository.', links: [{ label: 'Launch Shield AI', href: 'https://ubix-shield-web.onrender.com/' }, { label: 'Shield AI source', href: 'https://github.com/ubaidhabib0/shield-ai' }, projects] },
   devguard: {
     title: 'DevGuard AI',
@@ -41,7 +42,7 @@ const replies = {
   },
   timeline: {
     title: 'Project status',
-    text: 'DevGuard AI and other UBIX projects are in development. UBIX has not announced release dates on this site.',
+    text: 'RepoMind AI is complete. DevGuard AI and Shield AI are available as development releases.',
     links: [projects, contact],
   },
   founder: {
@@ -71,6 +72,7 @@ const greeting = { text: 'Hi! Ask me about UBIX Studio, our leadership, products
 
 function answer(question) {
   const query = question.toLowerCase().replace(/[\u2019]/g, "'");
+  if (/\brepo\s*mind\b/.test(query)) return ['repo', 'project'];
   if (/\b(ubix shield|shield ai|shield)\b/.test(query)) return ['shield', 'project'];
   if (/\b(publish\w*|article\w*|publication\w*|editorial|contribute|content)\b/.test(query)) return ['publishing', 'general'];
   if (/\b(team|leadership|co.founder\w*|cto|coo|cmo|cgo|ubaidurrehman|sher ali|samam ahmad|usama|shah fahad|fahad)\b/.test(query)) return ['team', 'founder'];
