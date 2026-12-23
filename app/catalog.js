@@ -1,8 +1,9 @@
 import projects from './projects.json';
 import { leadership, publications } from './content';
 
-const url = process.env.UBIX_SUPABASE_URL;
-const key = process.env.UBIX_SUPABASE_PUBLISHABLE_KEY;
+// Only public project configuration. Access is enforced by Supabase Auth and RLS.
+const url = process.env.UBIX_SUPABASE_URL || 'https://eptinsgaxlvermcjhdmq.supabase.co';
+const key = process.env.UBIX_SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_OfPEwwbmyOUDZguskCf2lw_PjhlRk3j';
 export const ready = Boolean(url && key);
 const endpoint = '/rest/v1/ubix_catalog?id=eq.1';
 export async function request(path, token, method='GET', body) {

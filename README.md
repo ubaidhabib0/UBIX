@@ -25,7 +25,7 @@ The website links to the separate DevGuard AI repositories. The application and 
 
 ## Content studio
 
-The /admin route displays a temporary preview until storage is connected. Production writes are disabled in this mode.
+The /admin route checks the database before showing the sign-in form. Production uses the UBIX project URL and publishable key. Only the confirmed owner with a current session can publish. For a separate installation, follow these steps.
 
 1. In a dedicated Supabase project, run database/ubix.sql once. Confirm that the owner email in ubix_editor matches your verified account. Keep email verification enabled. Invite the owner or provision the verified owner's password account privately in Supabase Auth, then disable public signups.
 2. In the Vercel production project, set UBIX_SUPABASE_URL to the project URL and UBIX_SUPABASE_PUBLISHABLE_KEY to the publishable key. Never use a service-role or secret key. Redeploy once.
