@@ -57,13 +57,34 @@ export function PublishingLibrary() {
   const [category,setCategory] = useState('All');
   const [open,setOpen] = useState(null);
   const [notice,setNotice] = useState('');
+  const [saved,setSaved] = useState([]);
+  const [onlySaved,setOnlySaved] = useState(false);
+  const [storageError,setStorageError] = useState(false);
+  const key = 'ubix.saved.v1';
+  useEffect(() => {
+    try {
+      const ids = JSON.parse(localStorage.getItem(key) || '[]');
+      if (Array.isArray(ids)) setSaved(publications.map(p => p.slug).filter(id => ids.includes(id)));
+    } catch { setStorageError(true); }
+  },[]);
+  function bookmark(id) {
+    const next = saved.includes(id) ? saved.filter(value => value !== id) : [...saved,id];
+    setSaved(next);
+    try { localStorage.setItem(key,JSON.stringify(next)); }
+    catch { setStorageError(true); }
+  }
+  function resetArticle() {
+    setOpen(null);
+    setNotice('');
+    if (publications.some(p => '#' + p.slug === location.hash)) history.replaceState(null,'','#articles');
+  }
   const categories = ['All', ...new Set(publications.map(item => item.category))];
-  const results = useMemo(() => publications.filter(item => (category === 'All' || item.category === category) && [item.title,item.summary,item.category,item.content.flat().join(' ')].join(' ').toLowerCase().includes(query.trim().toLowerCase())), [category,query]);
+  const results = useMemo(() => publications.filter(item => (!onlySaved || saved.includes(item.slug)) && (category === 'All' || item.category === category) && [item.author,item.title,item.summary,item.category,item.content.flat().join(' ')].join(' ').toLowerCase().includes(query.trim().toLowerCase())), [category,query,onlySaved,saved]);
   useEffect(() => {
     function showHash() {
       const slug = window.location.hash.slice(1);
       if (publications.some(item => item.slug === slug)) {
-        setQuery(''); setCategory('All'); setOpen(slug);
+        setQuery(''); setCategory('All'); setOnlySaved(false); setOpen(slug);
         requestAnimationFrame(() => document.getElementById(slug)?.scrollIntoView({block:'start'}));
       }
     }
@@ -82,16 +103,21 @@ export function PublishingLibrary() {
     catch { setNotice(`Article link: ${url}`); }
   }
   return <div className="publishing-library">
-    <div className="library-controls"><label>Search publications<input type="search" value={query} onChange={event => { setQuery(event.target.value); setOpen(null); }} placeholder="Search articles…" /></label><label>Category<select value={category} onChange={event => { setCategory(event.target.value); setOpen(null); }}>{categories.map(value => <option key={value}>{value}</option>)}</select></label></div>
+    <div className="shelf"><h2>Article library</h2><button type="button" className="button quiet" aria-pressed={onlySaved} onClick={() => {setOnlySaved(!onlySaved);resetArticle();}}>{onlySaved ? 'Show all articles' : 'Saved on this device (' + saved.length + ')'}</button></div>
+    {storageError && <p role="status">Browser storage is unavailable. Saves last until you reload.</p>}
+    <div className="library-controls"><label>Search publications<input type="search" value={query} onChange={event => { setQuery(event.target.value); resetArticle(); }} placeholder="Search articles…" /></label><label>Category<select value={category} onChange={event => { setCategory(event.target.value); resetArticle(); }}>{categories.map(value => <option key={value}>{value}</option>)}</select></label></div>
     <p className="library-count" aria-live="polite">{results.length} {results.length === 1 ? 'publication' : 'publications'}</p>
     <div className="article-list">
     {results.map(item => <article className="article-card" id={item.slug} key={item.slug}>
-      <div className="article-meta"><span>{item.category}</span><span>{item.author}</span></div>
+      <div className="article-meta"><span>{item.category}</span><span>{item.author}</span><span>{Math.ceil(item.content.flat().join(" ").split(/\s+/).length/200)} min read</span></div>
       <h2>{item.title}</h2><p>{item.summary}</p>
-      <div className="actions article-actions"><button type="button" className="button primary" aria-expanded={open === item.slug} aria-controls={`article-${item.slug}`} onClick={() => chooseArticle(item.slug)}>{open === item.slug ? 'Close article' : 'Read article'}</button><button type="button" className="button quiet" onClick={() => share(item.slug)}>Copy article link</button></div>
+      <div className="actions article-actions"><button type="button" className="button primary" aria-expanded={open === item.slug} aria-controls={`article-${item.slug}`} onClick={() => chooseArticle(item.slug)}>{open === item.slug ? 'Close article' : 'Read article'}</button><button type="button" className="button quiet" onClick={() => share(item.slug)}>Copy link</button>
+        <button type="button" className="button quiet" aria-pressed={saved.includes(item.slug)} onClick={() => {if(onlySaved) resetArticle();bookmark(item.slug);}}>{saved.includes(item.slug) ? 'Saved ✓' : 'Save article'}</button>
+        {open === item.slug && <button type="button" className="button quiet" onClick={() => window.print()}>Print / PDF</button>}
+      </div>
       {open === item.slug && <div className="article-body" id={`article-${item.slug}`}>{item.content.map(([heading,body]) => <section key={heading}><h3>{heading}</h3><p>{body}</p></section>)}</div>}
     </article>)}
-    {!results.length && <div className="article-card"><h2>No matching articles</h2><p>Try a different search or category.</p><button className="button quiet" type="button" onClick={() => { setQuery('');setCategory('All'); }}>Clear filters</button></div>}
+    {!results.length && <div className="article-card"><h2>No matching articles</h2><p>{onlySaved && !saved.length ? 'Choose Save article to build a reading list on this device.' : 'Try a different search or category.'}</p><button className="button quiet" type="button" onClick={() => { setQuery('');setCategory('All');setOnlySaved(false);resetArticle(); }}>Clear filters</button></div>}
     </div>
     <p role="status" className="form-status">{notice}</p>
   </div>;

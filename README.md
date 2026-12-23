@@ -25,6 +25,8 @@ The website links to the separate DevGuard AI repositories. The application and 
 
 ## Update leadership profiles
 
-The team list is in `app/content.js`. Preserve the IDs, add verified public `email`, `portfolio`, and `linkedin` values, and add approved member portraits to `public/` (e.g. `public/ubaidurrehman.webp`). Set that member's `photo` to `/ubaidurrehman.webp`; the website will replace the explicitly labelled fictional demo portrait automatically. The COO and CMO's direct contact information is left null until they provide it. Contact requests are routed through the established UBIX email address, not invented member addresses.
+Edit the leadership array in [app/content.js](app/content.js). Keep IDs stable for inbound links. Update title, shortRole and responsibilities, then add confirmed email, portfolio and linkedin fields. Put approved photos in public/ and set photo to a path such as /usama-mehmood.webp. Empty photos display initials. Empty emails route through UBIX. Update the team answer in app/ubix-chat.jsx when roles change.
+
+Readers can save articles in this browser and print an open article or save it as a PDF using the print dialog.
 
 Make these updates through a reviewed GitHub commit (only authorized repository contributors can publish changes). The site deliberately does not expose unauthenticated public profile editing or a fake publishing account system.

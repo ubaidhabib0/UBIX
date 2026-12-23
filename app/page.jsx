@@ -27,8 +27,7 @@ export default function Home() {
       <header className="site-header">
         <div className="wrap header-inner">
           <a href="#home" className="wordmark" aria-label="UBIX home">
-            <Image src="/ubaid-habib-professional.webp" width={36} height={36} alt="" className="brand-portrait" />
-            <span>UBIX</span>
+            <Wordmark />
           </a>
           <nav aria-label="Main navigation">
             <a href="#about">About</a><a href="#studio">Studio</a><a href="#projects">Projects</a><a href="#leadership">Team</a><a href="/publishing">Publishing</a>
@@ -41,11 +40,11 @@ export default function Home() {
         <section className="hero wrap" id="home" aria-labelledby="hero-title">
           <div className="hero-copy">
             <p className="eyebrow">Unified Business Integration eXpress</p>
-            <h1 id="hero-title">Engineering software for <em>real-world impact.</em></h1>
-            <p className="hero-summary">UBIX Studio develops full-stack software, AI and cybersecurity products with a focus on secure architecture, usable interfaces and maintainable delivery. We also publish practical engineering knowledge.</p>
+            <h1 id="hero-title">Software studio <em>&amp; publishing.</em></h1>
+            <p className="hero-summary">We build web applications, AI tools and cybersecurity products, then share the engineering decisions behind them.</p>
             <div className="actions">
               <a className="button primary" href="#projects">Explore our work <span aria-hidden="true">↘</span></a>
-              <a className="button quiet" href="#contact">Discuss a project</a>
+              <a className="button quiet" href="/publishing">Read the journal</a>
             </div>
           </div>
           <ProjectWorkflow />
@@ -112,15 +111,15 @@ export default function Home() {
 
         <section className="leadership-block" id="leadership" aria-labelledby="leadership-title">
           <div className="wrap leadership-inner">
-            <div className="section-heading"><p className="eyebrow">Leadership</p><h2 id="leadership-title">Meet the UBIX team.</h2><p className="section-intro">Four complementary roles, one shared direction: build useful products and bring them to the people who need them.</p></div>
+            <div className="section-heading"><p className="eyebrow">Our people</p><h2 id="leadership-title">Meet the UBIX team.</h2><p className="section-intro">Meet the people behind our products, partnerships and publications.</p></div>
             <div className="team-grid">{leadership.map(member => <article className="team-card" key={member.id} id={member.id}>
-              <div className="team-portrait">{member.photo ? <Image src={member.photo} alt={`${member.name}, ${member.shortRole}`} width={900} height={900} sizes="(max-width: 700px) 90vw, 24vw" /> : <><div className="demo-portrait" role="img" aria-label={`Illustrative placeholder portrait for ${member.name}, not their actual photograph`} style={{backgroundPosition: member.demoPosition}} /><span className="demo-label">Demo portrait</span></>}</div>
-              <div className="team-copy"><span className="role-tag">{member.shortRole}</span><h3>{member.name}</h3>{member.alias && <p className="member-alias">{member.alias}</p>}<p className="member-title">{member.title}</p><p>{member.responsibilities}</p><div className="team-links"><a href={`mailto:${member.email || contactEmail}?subject=${encodeURIComponent(`UBIX inquiry — ${member.name} (${member.shortRole})`)}`}>{member.email ? 'Contact' : 'Contact via UBIX'}</a>{member.portfolio ? <a href={member.portfolio}>Portfolio</a> : <span className="pending-link">Portfolio pending</span>}{member.linkedin && <a href={member.linkedin}>LinkedIn</a>}</div>{!member.email && <p className="pending-note">Direct contact details pending.</p>}</div>
+              <div className="team-portrait">{member.photo ? <Image src={member.photo} alt={`${member.name}, ${member.shortRole}`} width={900} height={900} sizes="160px" /> : <span className="initials" aria-hidden="true">{member.name.split(' ').map(word => word[0]).join('')}</span>}</div>
+              <div className="team-copy"><span className="role-tag">{member.shortRole}</span><h3>{member.name}</h3>{member.alias && <p className="member-alias">{member.alias}</p>}<p className="member-title">{member.title}</p><p>{member.responsibilities}</p><div className="team-links"><a href={`mailto:${member.email || contactEmail}?subject=${encodeURIComponent(`UBIX inquiry — ${member.name} (${member.shortRole})`)}`}>{member.email ? 'Contact' : 'Contact via UBIX'}</a>{member.portfolio ? <a href={member.portfolio}>Portfolio</a> : null}{member.linkedin && <a href={member.linkedin}>LinkedIn</a>}</div></div>
             </article>)}</div>
           </div>
         </section>
 
-        <section className="wrap publications-preview" id="publishing" aria-labelledby="publishing-title"><div className="section-heading"><p className="eyebrow">UBIX Publishing</p><h2 id="publishing-title">Explore our publications.</h2><p className="section-intro">Original, readable articles about engineering, digital safety and our product work.</p></div><div className="publication-grid">{publications.map(item => <article className="publication-preview-card" key={item.slug}><p className="eyebrow">{item.category}</p><h3>{item.title}</h3><p>{item.summary}</p><a href={`/publishing#${item.slug}`}>Read article</a></article>)}</div><div className="actions publication-actions"><a className="button primary" href="/publishing">Browse all publications</a><a className="button quiet" href="/publishing#contribute">Submit a proposal</a></div></section>
+        <section className="wrap publications-preview" id="publishing" aria-labelledby="publishing-title"><div className="section-heading"><p className="eyebrow">UBIX Publishing</p><h2 id="publishing-title">Explore our publications.</h2><p className="section-intro">Original, readable articles about engineering, digital safety and our product work.</p></div><div className="publication-grid">{publications.slice(0,3).map(item => <article className="publication-preview-card" key={item.slug}><p className="eyebrow">{item.category}</p><h3>{item.title}</h3><p>{item.summary}</p><a href={`/publishing#${item.slug}`}>Read article</a></article>)}</div><div className="actions publication-actions"><a className="button primary" href="/publishing">Browse all publications</a><a className="button quiet" href="/publishing#contribute">Submit a proposal</a></div></section>
 
         <section className="founder-block" id="founder" aria-labelledby="founder-title">
           <div className="wrap founder-layout">
@@ -145,7 +144,7 @@ export default function Home() {
           <div>
             <p className="eyebrow">Contact UBIX</p>
             <h2 id="contact-title">Let’s talk.</h2>
-            <p>Tell us about your project, publication, or collaboration. Choose a member of our leadership team and prepare an inquiry.</p>
+            <p>Tell us about your project, publication, or collaboration. Choose a member of our team and prepare an inquiry.</p>
           </div>
           <div className="contact-side"><InquiryForm /><div className="actions contact-direct"><a className="button quiet" href={`mailto:${contactEmail}?subject=UBIX%20inquiry`}>Email UBIX directly</a><a className="button quiet" href={linkedin}>Founder on LinkedIn</a></div></div>
         </section>
@@ -155,7 +154,7 @@ export default function Home() {
         <div className="wrap footer-inner">
           <a href="#home" className="wordmark" aria-label="UBIX home"><Wordmark /></a>
           <span>Unified Business Integration eXpress</span>
-          <a href="/publishing">Publishing</a><a href="#leadership">Leadership</a><a href={github}>GitHub</a>
+          <a href="/publishing">Publishing</a><a href="#leadership">Team</a><a href={github}>GitHub</a>
         </div>
       </footer>
       <UbixChat />

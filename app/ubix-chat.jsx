@@ -16,7 +16,7 @@ const replies = {
     text: 'UBIX stands for Unified Business Integration eXpress. UBIX Studio connects user interfaces, APIs, and data around practical software products, and UBIX Publishing shares technical knowledge.',
     links: [about, studio, publishing],
   },
-  team: { title: 'UBIX leadership', text: 'Ubaid Ullah (Ubaid Habib) is the Founder & CEO, Ubaidurrehman is the Co-Founder & CTO, Sher Ali is the Co-Founder & COO, and Samam Ahmad is the Co-Founder & CMO. Their responsibilities and available contacts are shown in the team section.', links: [team, contact] },
+  team: { title: 'UBIX team', text: 'Ubaid Ullah (Ubaid Habib) is the Founder & CEO, Ubaidurrehman is the Co-Founder & CTO, Sher Ali is the Co-Founder & COO, and Samam Ahmad is the Co-Founder & CMO. Usama Mehmood leads product design and Shah Fahad leads technical publishing. Their responsibilities and available contacts are shown in the team section.', links: [team, contact] },
   publishing: { title: 'UBIX Publishing', text: 'Browse educational articles about engineering, digital safety and UBIX products. You can search, filter, read and share articles, or prepare a publication proposal.', links: [publishing, { label: 'Propose an article', href: '/publishing#contribute' }] },
   studio: { title: 'UBIX Studio', text: 'Explore software and web development, AI and cybersecurity, and content and publishing collaboration. Use the inquiry form to prepare a project proposal.', links: [studio, contact] },
   shield: { title: 'UBIX Shield AI', text: 'Shield AI is a cybersecurity product developed under UBIX. Explore the public web application and source repository.', links: [{ label: 'Launch Shield AI', href: 'https://ubix-shield-web.onrender.com/' }, { label: 'Shield AI source', href: 'https://github.com/ubaidhabib0/shield-ai' }, projects] },
@@ -73,7 +73,7 @@ function answer(question) {
   const query = question.toLowerCase().replace(/[\u2019]/g, "'");
   if (/\b(ubix shield|shield ai|shield)\b/.test(query)) return ['shield', 'project'];
   if (/\b(publish\w*|article\w*|publication\w*|editorial|contribute|content)\b/.test(query)) return ['publishing', 'general'];
-  if (/\b(team|leadership|co.founder\w*|cto|coo|cmo|cgo|ubaidurrehman|sher ali|samam ahmad)\b/.test(query)) return ['team', 'founder'];
+  if (/\b(team|leadership|co.founder\w*|cto|coo|cmo|cgo|ubaidurrehman|sher ali|samam ahmad|usama|shah fahad|fahad)\b/.test(query)) return ['team', 'founder'];
   if (/\b(studio|services|hire|development services)\b/.test(query)) return ['studio', 'general'];
   if (/\b(contact|email|linkedin|collaborat\w+|reach|message|talk to)\b|get in touch/.test(query)) return ['contact', 'founder'];
   if (/\b(where|location|campus|address|map|havelian)\b/.test(query) && /\b(university|campus|aust|location|havelian|address)\b/.test(query)) return ['campus', 'founder'];

@@ -3,12 +3,14 @@ export const github = 'https://github.com/ubaidhabib0';
 export const founderPortfolio = 'https://ubaid-habib.vercel.app/';
 
 // Public business details only. Replace nulls with confirmed links/contact details;
-// replace a demo portrait with the member's own public/ image path when approved.
+// replace the initials with the member's own public/ image path when approved.
 export const leadership = [
   { id: 'ubaid-ullah', name: 'Ubaid Ullah', alias: 'Also known as Ubaid Habib', title: 'Founder & Chief Executive Officer (CEO)', shortRole: 'CEO', photo: '/ubaid-habib-professional.webp', demoPosition: null, responsibilities: 'Leads the overall company vision, business strategy, client partnerships, and final decision-making.', email: contactEmail, portfolio: founderPortfolio, linkedin: 'https://www.linkedin.com/in/ubaidhabib0' },
   { id: 'ubaidurrehman', name: 'Ubaidurrehman', title: 'Co-Founder & Chief Technology Officer (CTO)', shortRole: 'CTO', photo: '/ubaidurrehman.webp', demoPosition: null, responsibilities: 'Heads all technical operations, software and product development, system architecture, and engineering teams.', email: 'ubaid.urrehman.academic@gmail.com', portfolio: 'https://ubaidurrehmanportfolio.vercel.app/', linkedin: null },
   { id: 'sher-ali', name: 'Sher Ali', title: 'Co-Founder & Chief Operating Officer (COO)', shortRole: 'COO', photo: null, demoPosition: '50% center', responsibilities: 'Manages day-to-day operations, project delivery, client timelines, and internal team workflows.', email: null, portfolio: null, linkedin: null },
   { id: 'samam-ahmad', name: 'Samam Ahmad', title: 'Co-Founder & Chief Marketing Officer (CMO)', shortRole: 'CMO', photo: null, demoPosition: '100% center', responsibilities: 'Drives branding, digital marketing, social media presence, lead generation, and sales growth.', email: null, portfolio: null, linkedin: null },
+  { id: 'usama-mehmood', name: 'Usama Mehmood', title: 'Product Design Lead', shortRole: 'Design', photo: null, responsibilities: 'Maps user journeys, prototypes interfaces and reviews accessibility across UBIX products.', email: null, portfolio: null, linkedin: null },
+  { id: 'shah-fahad', name: 'Shah Fahad', title: 'Technical Publishing Lead', shortRole: 'Editorial', photo: null, responsibilities: 'Reviews article proposals, works with engineers on practical guides and prepares tutorials for publication.', email: null, portfolio: null, linkedin: null },
 ];
 
 export const services = [
@@ -18,6 +20,12 @@ export const services = [
 ];
 
 export const publications = [
+  { slug: 'designing-for-retries', category: 'Software engineering', title: 'What happens when a user clicks Submit twice?', summary: 'A design and architecture walkthrough for building a submission form that survives a slow connection.', author: 'UBIX Editorial', content: [
+    ['Start with the uncertainty', 'Imagine submitting an article on a train. The connection drops just as you press Submit. The server may have saved your proposal, but your phone never received the confirmation. What should the next tap do?'],
+    ['Give the reader a way back', 'Keep the draft visible. While the request is running, show a progress message and prevent repeated taps. If the request times out, explain that delivery is unconfirmed and offer a retry. A timeout alone cannot tell you whether the proposal arrived.'],
+    ['Give each submission an identity', 'Generate a unique request ID when a submission starts. Reuse it when retrying the same content. On the server, scope that ID to the submitting account and enforce uniqueness in the database. Save the proposal and its receipt in one transaction. A duplicate request can then return the original receipt.'],
+    ['Test the missing response', 'In a test environment, let the first request commit and drop its response. Retry with the same ID. Check that both attempts point to one proposal and that the editor sees one entry. Then submit a new proposal and confirm it gets a separate receipt.'],
+  ] },
   { slug: 'from-idea-to-working-product', category: 'Software engineering', title: 'From an idea to a working software product', summary: 'A practical framework for turning a concept into a buildable product without losing sight of the people who need it.', author: 'UBIX Editorial', content: [
     ['Start with the problem', 'Describe the user, the task they want to complete, and what makes that task difficult today. This gives the team a clearer goal than a list of fashionable technologies.'],
     ['Build a small vertical slice', 'Choose one useful workflow and connect its interface, server logic, and data storage. Verify that the workflow works end to end before expanding the feature set.'],
