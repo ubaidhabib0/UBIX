@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useMemo, useState } from 'react';
 import { contactEmail, services } from './content';
 
@@ -115,7 +116,18 @@ export function PublishingLibrary({publications}) {
         <button type="button" className="button quiet" aria-pressed={saved.includes(item.slug)} onClick={() => {if(onlySaved) resetArticle();bookmark(item.slug);}}>{saved.includes(item.slug) ? 'Saved ✓' : 'Save article'}</button>
         {open === item.slug && <button type="button" className="button quiet" onClick={() => window.print()}>Print / PDF</button>}
       </div>
-      {open === item.slug && <div className="article-body" id={`article-${item.slug}`}>{item.content.map(([heading,body],index) => <section key={index}>{heading && <h3>{heading}</h3>}<p style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{body}</p></section>)}</div>}
+      {open === item.slug && <div className="article-body" id={`article-${item.slug}`}>{item.content.map(([heading,body],index) => <section key={index}>{heading && <h3>{heading}</h3>}<p style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{body}</p>
+        {item.slug === 'software-design-in-practice' && index === 1 && (
+          <figure style={{margin:'2rem auto',maxWidth:'36rem',breakInside:'avoid'}}>
+            <a href="/publishing-images/software-design.png" aria-label="Open the software design flowchart at full size">
+              <Image unoptimized src="/publishing-images/software-design.png" width={1200} height={1500}
+                style={{display:'block',width:'100%',height:'auto',borderRadius:'12px'}}
+                alt="A code assistant searches the selected revision for permission checks. With sufficient evidence it explains the check and links to lines of code. Otherwise it identifies the gap and asks for a file or clue." />
+            </a>
+            <figcaption style={{marginTop:'.7rem',fontSize:'.95rem',lineHeight:1.5}}>Figure 1. The answer depends on the evidence available in the selected revision. Open the diagram for a larger view.</figcaption>
+          </figure>
+        )}
+      </section>)}</div>}
     </article>)}
     {!results.length && <div className="article-card"><h2>No matching articles</h2><p>{onlySaved && !saved.length ? 'Choose Save article to build a reading list on this device.' : 'Try a different search or category.'}</p><button className="button quiet" type="button" onClick={() => { setQuery('');setCategory('All');setOnlySaved(false);resetArticle(); }}>Clear filters</button></div>}
     </div>
